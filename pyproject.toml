@@ -1,0 +1,88 @@
+[project]
+name = "reflex-ty"
+version = "0.1.0"
+description = "Type checking for Reflex state vars with ty, as a ty-extended plugin"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Jens Rehpöhler" }]
+keywords = ["reflex", "ty", "ty-extended", "typing", "type-checking", "plugin"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+# No dependencies on purpose: ty-extended requires ty<0.1, which would clash
+# with a project on ty 1.x. The plugin is only data for `tyx` to read.
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "bump-my-version>=1.8",
+    "pytest>=9",
+    "reflex>=0.12",
+    "ruff>=0.17",
+    "ty>=0.0.101,<0.1",
+    "ty-extended==0.92.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/jenreh/reflex-ty"
+Repository = "https://github.com/jenreh/reflex-ty"
+Issues = "https://github.com/jenreh/reflex-ty/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reflex_ty"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "README.md", "LICENSE.md", "pyproject.toml"]
+
+[tool.bumpversion]
+commit = false
+current_version = "0.1.0"
+tag = false
+allow-dirty = false
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = '^version = "{current_version}"$'
+replace = 'version = "{new_version}"'
+regex = true
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'current_version = "{current_version}"'
+replace = 'current_version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "src/reflex_ty/ty-plugin.json"
+search = '"version": "{current_version}"'
+replace = '"version": "{new_version}"'
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = [".venv.*", "*.md"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]
+
+# The examples contain mistakes on purpose, and the plugin runs in a sandbox
+# where the SDK names are ambient.
+[tool.ruff.lint.per-file-ignores]
+"examples/**" = ["B", "F", "RUF012"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"

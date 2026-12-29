@@ -1,0 +1,40 @@
+{
+  "id": "reflex-ty",
+  "name": "Reflex plugin for ty",
+  "version": "0.1.0",
+  "protocol-version": {
+    "major": 0,
+    "minor": 10
+  },
+  "ty-compatibility": {
+    "requirement": ">=0.92.0,<2.0"
+  },
+  "runtime": {
+    "kind": "monty",
+    "artifact": "monty.py"
+  },
+  "capabilities": {
+    "class-transform": true,
+    "project-index": true
+  },
+  "claims": {
+    "classes": [
+      {
+        "kind": "subclass-of",
+        "base-qualified-name": "reflex.State"
+      },
+      {
+        "kind": "subclass-of",
+        "base-qualified-name": "reflex.ComponentState"
+      },
+      {
+        "kind": "subclass-of",
+        "base-qualified-name": "reflex.state.State"
+      },
+      {
+        "kind": "subclass-of",
+        "base-qualified-name": "reflex.state.BaseState"
+      }
+    ]
+  }
+}
