@@ -1,6 +1,6 @@
 [project]
 name = "reflex-ty"
-version = "0.1.0"
+version = "0.1.1"
 description = "Type checking for Reflex state vars with ty, as a ty-extended plugin"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -51,7 +51,7 @@ include = ["/src", "README.md", "LICENSE.md", "pyproject.toml"]
 
 [tool.bumpversion]
 commit = false
-current_version = "0.1.0"
+current_version = "0.1.1"
 tag = false
 allow-dirty = false
 
