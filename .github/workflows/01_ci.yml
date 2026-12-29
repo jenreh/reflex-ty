@@ -72,6 +72,9 @@ jobs:
     # The plugin is found through site-packages, whose layout differs there.
     name: Test (Windows)
     runs-on: windows-latest
+    env:
+      # ty-extended overflows its default thread stack on Windows.
+      RUST_MIN_STACK: "16777216"
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
