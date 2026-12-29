@@ -31,7 +31,7 @@ tasks:
 
   typecheck:
     desc: Run ty type checking
-    cmd: uv check --preview-features=check-command --ty-version=1.5.0
+    cmd: uv check --preview-features=check-command --ty-version=1.5.0 --no-sync
 
   pre-commit:
     desc: Run all pre-commit hooks (incl. betterleaks) on every file

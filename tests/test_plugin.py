@@ -13,7 +13,7 @@ ROOT = Path(__file__).parent.parent
 
 
 def check(*paths: str) -> str:
-    return subprocess.run(
+    result = subprocess.run(
         [
             sys.executable,
             "-m",
@@ -33,7 +33,9 @@ def check(*paths: str) -> str:
         cwd=ROOT,
         capture_output=True,
         text=True,
-    ).stdout
+    )
+    # stderr too: a crash would otherwise show up as an empty report.
+    return result.stdout + result.stderr
 
 
 def errors(output: str) -> set[tuple[str, int]]:

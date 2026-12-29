@@ -50,6 +50,8 @@ repos:
     rev: f9a43c7988c5e69c3889462b567eafc3524a8f23 # v1.5.0
     hooks:
       - id: ty
+        # Syncing would install the plugin as editable, which tyx does not find.
+        args: ["--no-sync"]
         stages: [pre-commit]
   # Runs from this checkout, so there is nothing to pin.
   - repo: local

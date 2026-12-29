@@ -63,7 +63,7 @@ jobs:
         run: uv run --no-sync ruff format --check .
 
       - name: Type check
-        run: uv check --preview-features=check-command --ty-version=1.5.0
+        run: uv check --preview-features=check-command --ty-version=1.5.0 --no-sync
 
       - name: Pytest
         run: uv run --no-sync pytest -q
