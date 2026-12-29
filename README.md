@@ -146,6 +146,8 @@ on_open: Annotated[rx.EventHandler, spec]
   environment is outside the project folder, or when the configuration has
   `[[tool.ty.overrides]]` and a plugin is on. For the second, use a `tyx.toml`
   without overrides.
+- **Windows:** ty-extended 0.92.0 crashes with a stack overflow there as soon as
+  the plugin runs.
 - **Editors** need `tyx server` in place of `ty server`. This is not tested.
 
 ## Development
