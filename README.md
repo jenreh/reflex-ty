@@ -150,14 +150,22 @@ on_open: Annotated[rx.EventHandler, spec]
 
 ## Development
 
-```bash
-uv sync --no-editable --reinstall-package reflex-ty
-```
+You need [uv](https://docs.astral.sh/uv/) and [Task](https://taskfile.dev).
 
 ```bash
-uv run --no-sync pytest
+task init
 ```
 
+| Command | What it does |
+|---|---|
+| `task test` | Installs the plugin and runs pytest |
+| `task lint` | Formats with ruff and type checks with ty |
+| `task pre-commit` | Runs all hooks on every file, including betterleaks |
+| `task audit` | Checks the locked dependencies for known vulnerabilities |
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org),
+and branch names follow
+[BRANCHING.md](https://github.com/jenreh/reflex-ty/blob/main/BRANCHING.md).
 Releases are described in
 [docs/release.md](https://github.com/jenreh/reflex-ty/blob/main/docs/release.md).
 

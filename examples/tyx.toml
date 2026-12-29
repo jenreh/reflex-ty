@@ -1,0 +1,4 @@
+# The settings of `tyx` for the examples, as the tests run it.
+[plugins]
+enabled = true
+auto-discover = true

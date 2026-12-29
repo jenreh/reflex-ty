@@ -1,4 +1,4 @@
-name: 02 Publish to PyPI on Release
+name: 05 Publish to PyPI on Release
 
 # PyPI's trusted publisher names this file, the `publish` job's environment `pypi`
 # and the repository. Rename any of them only together with the publisher on PyPI.

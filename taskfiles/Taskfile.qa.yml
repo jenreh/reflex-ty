@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+silent: true
+
+vars:
+  RUNNER: uv run --no-sync
+tasks:
+  # ----------------------------------------------------------------------------
+  # Quality Assurance (Tests, Lint, Format)
+  # ----------------------------------------------------------------------------
+
+  test:
+    desc: Install the plugin and run pytest
+    cmds:
+      - uv sync --locked --no-editable --reinstall-package reflex-ty
+      - "{{.RUNNER}} pytest"
+
+  lint:
+    desc: Run linting with ruff and type checking with ty
+    cmds:
+      - task: format
+      - task: typecheck
+
+  format:
+    desc: Format code with ruff
+    cmds:
+      - "{{.RUNNER}} ruff check --fix ."
+      - "{{.RUNNER}} ruff format ."
+
+  typecheck:
+    desc: Run ty type checking
+    cmd: uv check --preview-features=check-command --ty-version=1.5.0
+
+  pre-commit:
+    desc: Run all pre-commit hooks (incl. betterleaks) on every file
+    cmd: "{{.RUNNER}} pre-commit run --all-files"
+
+  audit:
+    desc: Check the locked dependencies for known vulnerabilities
+    cmd: uv audit --frozen

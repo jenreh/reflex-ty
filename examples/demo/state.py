@@ -32,9 +32,9 @@ class State(rx.State):
         return self.count * 2
 
     @rx.event
-    def set_name(self, value: str):
+    def set_name(self, value: str) -> None:
         self.name = value
 
     @rx.event
-    def add(self, n: int):
+    def add(self, n: int) -> None:
         self.count += n + self._secret

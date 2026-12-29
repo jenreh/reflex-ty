@@ -31,7 +31,7 @@ CONTAINERS = {
 }
 
 
-def split_top(text, separator):
+def split_top(text: str, separator: str) -> list[str]:
     """Split at `separator`, ignoring separators inside brackets and quotes."""
     parts, depth, quote, current = [], 0, "", ""
     for char in text:
@@ -52,21 +52,21 @@ def split_top(text, separator):
     return parts
 
 
-def head_and_args(text):
+def head_and_args(text: str) -> tuple[str, str]:
     if not text.endswith("]") or "[" not in text:
         return text, ""
     head, _, rest = text.partition("[")
     return head, rest[:-1]
 
 
-def short(head):
+def short(head: str) -> str:
     for prefix in ("builtins.", "typing.", "typing_extensions.", "collections.abc."):
         if head.startswith(prefix):
             return head[len(prefix) :]
     return head
 
 
-def members(annotation):
+def members(annotation: str) -> list[str]:
     """The union members of an annotation, without None."""
     result = []
     for part in split_top(annotation, "|"):
@@ -83,7 +83,7 @@ def members(annotation):
     return result
 
 
-def var_type(annotation, classes):
+def var_type(annotation: str, classes: dict) -> str:
     """What class access of a state var annotated `annotation` returns."""
     parts = members(annotation)
     fallback = VARS + "base.Var[" + annotation + "]"
@@ -112,7 +112,7 @@ def var_type(annotation, classes):
     return fallback
 
 
-def literal_annotation(field_summary):
+def literal_annotation(field_summary: dict) -> str | None:
     """The type of an unannotated var, from its literal default."""
     value = field_summary.get("assigned-value", {}).get("value", {})
     return (
@@ -122,7 +122,7 @@ def literal_annotation(field_summary):
     )
 
 
-def state_fields(request):
+def state_fields(request: dict) -> list:
     classes = (request.get("project-index") or {}).get("classes", {})
     patches = []
     for summary in class_summary(request).get("fields", []):
@@ -153,7 +153,7 @@ def state_fields(request):
 
 
 @on_project_index
-def index(request):
+def index(request: dict) -> dict:
     """Which of the project's classes are enums, whose vars have no attributes."""
     classes = {}
     for summary in request.get("classes", []):
@@ -166,6 +166,6 @@ def index(request):
 
 
 @on_class_transform
-def transform(request):
+def transform(request: dict) -> dict | None:
     patches = state_fields(request)
     return class_patch(class_members=patches) if patches else None

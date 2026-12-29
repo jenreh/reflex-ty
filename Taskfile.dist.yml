@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+includes:
+  qa:
+    taskfile: ./taskfiles/Taskfile.qa.yml
+    flatten: true
+  release: ./taskfiles/Taskfile.release.yml
+
+silent: true
+
+tasks:
+  default:
+    desc: Show available commands
+    cmd: task --list
+
+  init:
+    desc: Sync dependencies and install the git hooks
+    cmds:
+      - task: sync
+      - uv run --no-sync pre-commit install --install-hooks
+
+  sync:
+    desc: Install all dependencies, with the plugin in site-packages
+    aliases: [install]
+    cmd: uv sync --no-editable
+
+  upgrade:
+    desc: Upgrade uv.lock, then sync and audit
+    cmds:
+      - uv lock --upgrade
+      - task: sync
+      - task: audit
+
+  build:
+    desc: Build the wheel and the source distribution
+    cmd: uv build
+
+  clean:
+    desc: Clean cache and build artifacts
+    ignore_error: true
+    cmd: rm -rf .cache/ dist/ build/
